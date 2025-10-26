@@ -10,7 +10,14 @@ mac
 
 ```
 # DMG Download URL
-DownloadUrl="https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg"
+# Detect device architecture
+DeviceArchitecture=$(uname -m)
+
+DownloadUrl="https://dl.google.com/chrome/mac/stable/GGRO/googlechrome.dmg"
+
+if [ "$DeviceArchitecture" = "arm64" ]; then
+    DownloadUrl="https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg"
+fi
 
 ### Modify below this line at your own risk!
 
